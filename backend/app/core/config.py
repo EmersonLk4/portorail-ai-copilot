@@ -24,13 +24,19 @@ class Settings(BaseSettings):
     # Origens autorizadas a chamar a API a partir do browser.
     cors_origins: list[str] = ["http://localhost:3000"]
 
+    # PostgreSQL. O valor por omissão serve o docker-compose local; SecretStr porque leva a
+    # palavra-passe.
+    database_url: SecretStr = SecretStr(
+        "postgresql+psycopg://portorail:portorail@localhost:5432/portorail"
+    )
+
     # Fornecedor de IA (D3, docs/decisoes.md): a plataforma funciona sem IA ("none").
     ai_provider: Literal["none", "gemini"] = "none"
     # SecretStr: o valor nunca aparece em repr, logs nem mensagens de erro.
     gemini_api_key: SecretStr | None = None
     gemini_model: str | None = None
 
-    def check(self) -> "Settings":
+    def check(self) -> Settings:
         """Verifica a coerência da configuração.
 
         Fica fora da validação do Pydantic de propósito: os erros do Pydantic mostram os valores
@@ -43,9 +49,7 @@ class Settings(BaseSettings):
             if not self.gemini_model:
                 missing.append("GEMINI_MODEL")
             if missing:
-                raise ConfigError(
-                    f"AI_PROVIDER=gemini exige {', '.join(missing)} em backend/.env"
-                )
+                raise ConfigError(f"AI_PROVIDER=gemini exige {', '.join(missing)} em backend/.env")
         return self
 
     @property
