@@ -1,0 +1,46 @@
+# Ambiente local completo: PostgreSQL + API + aplicação web.
+#   docker compose up --build
+# Web: http://localhost:3000 · API: http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: portorail
+      POSTGRES_PASSWORD: portorail # só para desenvolvimento local
+      POSTGRES_DB: portorail
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portorail -d portorail"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://portorail:portorail@db:5432/portorail
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

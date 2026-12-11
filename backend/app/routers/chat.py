@@ -14,6 +14,4 @@ class ChatResponse(BaseModel):
 
 @router.post("", response_model=ChatResponse)
 def chat(request: ChatRequest):
-    return ChatResponse(
-        reply=f"Mensagem recebida: {request.message}"
-    )
+    return ChatResponse(reply=f"Mensagem recebida: {request.message}")

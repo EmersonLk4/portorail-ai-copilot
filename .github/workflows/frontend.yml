@@ -10,6 +10,7 @@ permissions:
   contents: read
 
 jobs:
+  # O nome "build" é um check obrigatório do ruleset do main: não mudar sem actualizar o ruleset.
   build:
     runs-on: ubuntu-latest
 
@@ -36,6 +37,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Build
         run: npm run build

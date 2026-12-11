@@ -1,0 +1,28 @@
+name: Funcionalidade
+description: Uma nova capacidade ou melhoria.
+labels: ["funcionalidade"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema operacional
+      description: Que problema resolve, e para quem (operador, supervisor, planeamento, gestão)?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: textarea
+    id: aceitacao
+    attributes:
+      label: Critérios de aceitação
+      placeholder: |
+        - Dado ..., quando ..., então ...
+  - type: dropdown
+    id: fase
+    attributes:
+      label: Fase do plano
+      options: [Fase 2 · Dados e painel, Fase 3 · Assistente de IA, Fase 4 · Piloto, Fase 5 · Evolução, Não sei]
