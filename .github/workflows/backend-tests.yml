@@ -10,12 +10,31 @@ permissions:
   contents: read
 
 jobs:
+  # O nome "test" é um check obrigatório do ruleset do main: não mudar sem actualizar o ruleset.
   test:
     runs-on: ubuntu-latest
 
     defaults:
       run:
         working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: portorail
+          POSTGRES_PASSWORD: portorail
+          POSTGRES_DB: portorail
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portorail -d portorail"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://portorail:portorail@localhost:5432/portorail
 
     steps:
       - name: Checkout repository
@@ -34,6 +53,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Apply migrations
+        run: alembic upgrade head
 
       - name: Run tests
         run: python -m pytest
