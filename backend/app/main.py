@@ -1,7 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.config import get_settings
 from app.routers.chat import router as chat_router
+
+# Lida no arranque: uma configuração inválida impede a API de arrancar.
+settings = get_settings()
 
 app = FastAPI(
     title="Portorail AI Copilot",
@@ -9,10 +13,9 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# TODO(fase 1): ler as origens permitidas da configuração (pydantic-settings).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -28,4 +31,4 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "ai_enabled": settings.ai_enabled}

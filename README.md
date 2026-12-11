@@ -25,6 +25,7 @@ cd backend
 python -m venv .venv
 .venv/Scripts/activate        # Windows; em Linux/macOS: source .venv/bin/activate
 pip install -r requirements-dev.txt
+cp .env.example .env          # preencher; a IA está desligada por omissão (AI_PROVIDER=none)
 uvicorn app.main:app --reload # http://localhost:8000 (documentação em /docs)
 python -m pytest              # testes
 ```
