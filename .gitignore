@@ -1,31 +1,30 @@
-frontend/node_modules/
-
-# Frontend dependencies and generated files
-frontend/node_modules/
-frontend/.next/
-frontend/out/
-
-# Python backend
-backend/.venv/
-backend/__pycache__/
-backend/.pytest_cache/
-backend/*.py[cod]
-
-# Environment variables
+# Segredos e variáveis de ambiente
 .env
 .env.*
 !.env.example
+!.env.*.example
 
-# Frontend
-frontend/node_modules/
-frontend/.next/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
 
-# Backend Python
-backend/.venv/
-backend/__pycache__/
-backend/.pytest_cache/
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
 
-# Environment variables
-.env
-.env.*
-!.env.example
+# Editores e sistemas operativos
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ficheiros gerados
+*.log
